@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Analyzer | CareerIQ</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #101827;
+        color: #e5eaf2;
+      }
+
+      .main {
+        margin-left: 250px;
+        padding: 35px;
+      }
+
+      .topbar {
+        margin-bottom: 25px;
+      }
+
+      .topbar a {
+        color: #38bdf8;
+        text-decoration: none;
+        font-size: 14px;
+      }
+
+      h1 {
+        margin-bottom: 8px;
+        font-size: 28px;
+      }
+
+      .subtitle {
+        color: #9caec2;
+        margin-bottom: 28px;
+      }
+
+      .card {
+        background: #1c293b;
+        border: 1px solid #304158;
+        border-radius: 14px;
+        padding: 28px;
+        margin-bottom: 24px;
+        max-width: 900px;
+      }
+
+      .card h2 {
+        margin-top: 0;
+        font-size: 20px;
+      }
+
+      .upload-box {
+        border: 1px dashed #52718e;
+        border-radius: 10px;
+        padding: 25px;
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      input[type="file"] {
+        display: block;
+        width: 100%;
+        margin: 15px 0;
+        color: #cbd5e1;
+      }
+
+      button {
+        background: #1686a8;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 22px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: bold;
+      }
+
+      button:hover {
+        background: #11728f;
+      }
+
+      .note {
+        color: #9caec2;
+        font-size: 13px;
+        margin-top: 15px;
+      }
+
+      .error {
+        background: #49252b;
+        color: #fecaca;
+        border: 1px solid #85434b;
+        padding: 14px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+
+      .score {
+        font-size: 42px;
+        font-weight: bold;
+        color: #38bdf8;
+        margin: 12px 0;
+      }
+
+      .progress {
+        height: 10px;
+        background: #344256;
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 15px 0;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: #22b8a0;
+      }
+
+      .check-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 13px 0;
+        border-bottom: 1px solid #344256;
+      }
+
+      .found {
+        color: #4ade80;
+      }
+
+      .missing {
+        color: #fbbf24;
+      }
+
+      .suggestion {
+        color: #cbd5e1;
+        padding: 10px 0;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 800px) {
+        .main {
+          margin-left: 0;
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    {% include "_sidebar.html" %}
+
+    <div class="main">
+      <div class="topbar">
+        <a href="/dashboard">← Back to Dashboard</a>
+      </div>
+
+      <h1>Resume Analyzer</h1>
+      <p class="subtitle">
+        Upload your existing resume and get suggestions to improve it.
+      </p>
+
+      <div class="card">
+        <h2>Upload Your Resume</h2>
+
+        <p>Upload your resume in PDF format to check its basic completeness.</p>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form
+          method="POST"
+          action="/resume-analyzer"
+          enctype="multipart/form-data"
+        >
+          <div class="upload-box">
+            <p>Select your resume PDF</p>
+
+            <input
+              type="file"
+              name="resume_file"
+              accept=".pdf,application/pdf"
+              required
+            />
+
+            <p class="note">Maximum file size: 5 MB | PDF format only</p>
+          </div>
+
+          <button type="submit">Analyze Resume</button>
+        </form>
+
+        <p class="note">
+          Your uploaded resume is processed temporarily and is not permanently
+          stored by CareerIQ.
+        </p>
+      </div>
+
+      {% if result %}
+
+      <div class="card">
+        <h2>Resume Review Results</h2>
+
+        <div class="score">{{ result.score }}%</div>
+
+        <p>
+          {{ result.found_count }} out of {{ result.total_count }} important
+          resume sections found.
+        </p>
+
+        <div class="progress">
+          <div class="progress-fill" style="width: {{ result.score }}%;"></div>
+        </div>
+
+        <p class="note">
+          This is a basic resume completeness score based on section detection.
+          It is not a recruiter selection score.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Section Analysis</h2>
+
+        {% for item in result.checks %}
+        <div class="check-row">
+          <span>{{ item.name }}</span>
+
+          {% if item.found %}
+          <strong class="found">Found ✓</strong>
+          {% else %}
+          <strong class="missing">Missing</strong>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="card">
+        <h2>Improvement Suggestions</h2>
+
+        {% if result.suggestions %} {% for suggestion in result.suggestions %}
+        <div class="suggestion">• {{ suggestion }}</div>
+        {% endfor %} {% else %}
+        <p class="found">All checked sections were detected in your resume.</p>
+        {% endif %}
+      </div>
+
+      {% endif %}
+    </div>
+  </body>
+</html>

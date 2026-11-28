@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Builder | CareerIQ</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Arial, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        color: #ffffff;
+        background: linear-gradient(135deg, #050b18, #081225, #0b1024);
+      }
+
+      /* MAIN LAYOUT */
+
+      .layout {
+        display: flex;
+        min-height: 100vh;
+        width: 100%;
+      }
+
+      .container {
+        flex: 1;
+        min-width: 0;
+        max-width: 1100px;
+        margin-left: 250px;
+        padding: 35px 30px 55px;
+      }
+
+      /* TOPBAR */
+
+      .topbar {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        margin-bottom: 35px;
+        gap: 15px;
+      }
+
+      .back {
+        color: #b9c8df;
+        text-decoration: none;
+        font-size: 13px;
+        padding: 10px 15px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 9px;
+        transition: 0.3s ease;
+      }
+
+      .back:hover {
+        color: #45d7ff;
+        border-color: #45d7ff;
+      }
+
+      /* HEADING */
+
+      .heading {
+        margin-bottom: 28px;
+      }
+
+      .heading h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+      }
+
+      .heading h1 span {
+        color: #45d7ff;
+      }
+
+      .heading p {
+        color: #91a0b8;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      /* FORM CARD */
+
+      .form-card {
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 18px;
+        padding: 30px;
+      }
+
+      .section-title {
+        color: #45d7ff;
+        font-size: 17px;
+        margin: 25px 0 16px;
+        padding-bottom: 9px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .section-title:first-child {
+        margin-top: 0;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .field.full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        color: #cbd6e7;
+        font-size: 13px;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px 13px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 9px;
+        background: rgba(5, 12, 27, 0.8);
+        color: white;
+        font-size: 13px;
+        outline: none;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: #45d7ff;
+      }
+
+      textarea {
+        min-height: 95px;
+        resize: vertical;
+        line-height: 1.6;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: #66758d;
+      }
+
+      /* PROJECT CARDS */
+
+      .project-card {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px;
+        margin-bottom: 18px;
+        border: 1px solid rgba(69, 215, 255, 0.18);
+        border-radius: 12px;
+        background: rgba(5, 12, 27, 0.55);
+      }
+
+      .project-card h4 {
+        color: #45d7ff;
+        font-size: 15px;
+        margin-bottom: 5px;
+      }
+
+      .project-card label {
+        margin-top: 5px;
+      }
+
+      .project-card input,
+      .project-card textarea {
+        margin-bottom: 5px;
+      }
+
+      #addProjectButton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 12px;
+        padding: 11px 18px;
+      }
+
+      .remove-project {
+        align-self: flex-start;
+        margin-top: 12px;
+        padding: 9px 15px;
+        background: rgba(255, 100, 100, 0.1);
+        color: #ffaaaa;
+        border: 1px solid rgba(255, 120, 120, 0.3);
+        border-radius: 8px;
+        font-size: 12px;
+      }
+
+      .remove-project:hover {
+        background: rgba(255, 100, 100, 0.22);
+        color: white;
+        border-color: #ff7777;
+      }
+
+      /* PRIVACY */
+
+      .privacy {
+        margin-top: 22px;
+        padding: 15px;
+        border-radius: 10px;
+        background: rgba(69, 215, 255, 0.06);
+        border: 1px solid rgba(69, 215, 255, 0.15);
+        color: #a9bdd2;
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      .privacy strong {
+        color: #45d7ff;
+      }
+
+      /* BUTTONS */
+
+      .actions {
+        display: flex;
+        gap: 13px;
+        margin-top: 25px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        border: none;
+        padding: 13px 22px;
+        border-radius: 9px;
+        background: #45d7ff;
+        color: #06101f;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      button:hover {
+        background: white;
+      }
+
+      .cancel {
+        display: inline-block;
+        padding: 13px 20px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 9px;
+        color: #cbd6e7;
+        text-decoration: none;
+        font-size: 13px;
+      }
+
+      .cancel:hover {
+        color: #45d7ff;
+        border-color: #45d7ff;
+      }
+
+      .flash {
+        color: #ffb4b4;
+        margin-bottom: 15px;
+        font-size: 13px;
+      }
+
+      /* RESUME PREVIEW */
+
+      .preview-section {
+        display: none;
+        max-width: 850px;
+        margin: 35px auto;
+      }
+
+      .preview-heading {
+        color: #45d7ff;
+        margin-bottom: 18px;
+      }
+
+      .resume-paper {
+        background: #ffffff;
+        color: #263445;
+        padding: 48px;
+        border-radius: 5px;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+        min-height: 800px;
+        font-family: Arial, sans-serif;
+      }
+
+      .resume-header {
+        text-align: center;
+        border-bottom: 2px solid #167a9b;
+        padding-bottom: 15px;
+        margin-bottom: 18px;
+      }
+
+      .resume-header h1 {
+        color: #17365d;
+        font-size: 26px;
+        margin-bottom: 6px;
+      }
+
+      .resume-header h3 {
+        color: #167a9b;
+        font-size: 13px;
+        margin-bottom: 8px;
+      }
+
+      .resume-contact {
+        font-size: 10px;
+        color: #536579;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+      }
+
+      .resume-section {
+        margin-top: 19px;
+      }
+
+      .resume-section h3 {
+        color: #167a9b;
+        font-size: 13px;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 6px;
+        margin-bottom: 9px;
+        text-transform: uppercase;
+      }
+
+      .resume-section p {
+        font-size: 11px;
+        line-height: 1.7;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+      }
+
+      .preview-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+
+      .preview-actions .edit-button {
+        background: #263445;
+        color: white;
+      }
+
+      @media (max-width: 650px) {
+        .resume-paper {
+          padding: 25px 18px;
+        }
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 800px) {
+        .container {
+          margin-left: 210px;
+          padding: 25px 20px 40px;
+        }
+      }
+
+      @media (max-width: 650px) {
+        .layout {
+          flex-direction: column;
+        }
+
+        .container {
+          width: 100%;
+          margin-left: 0;
+          padding: 24px 17px 35px;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .field.full {
+          grid-column: auto;
+        }
+
+        .form-card {
+          padding: 20px;
+        }
+
+        .heading h1 {
+          font-size: 26px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="layout">
+      {% include "_sidebar.html" %}
+
+      <div class="container">
+        <header class="topbar">
+          <a href="/resume-intelligence" class="back">
+            ← Back to Resume Intelligence
+          </a>
+        </header>
+
+        <section class="heading">
+          <h1>Build Your <span>Professional Resume</span></h1>
+
+          <p>
+            Enter your details below. Your existing CareerIQ profile information
+            is already filled in wherever available. Review and edit it before
+            downloading your resume.
+          </p>
+        </section>
+
+        <div class="form-card">
+          {% with messages = get_flashed_messages() %} {% if messages %} {% for
+          message in messages %}
+          <p class="flash">{{ message }}</p>
+          {% endfor %} {% endif %} {% endwith %}
+
+          <form method="POST" action="/resume-builder">
+            <h3 class="section-title">Personal Information</h3>
+
+            <div class="form-grid">
+              <div class="field">
+                <label>Full Name *</label>
+                <input
+                  type="text"
+                  name="name"
+                  value="{{ resume.name }}"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label>Email Address *</label>
+                <input
+                  type="email"
+                  name="email"
+                  value="{{ resume.email }}"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label>Phone Number</label>
+                <input
+                  type="text"
+                  name="phone"
+                  value="{{ resume.phone }}"
+                  placeholder="Enter phone number"
+                />
+              </div>
+
+              <div class="field">
+                <label>Location</label>
+                <input
+                  type="text"
+                  name="location"
+                  value="{{ resume.location }}"
+                  placeholder="City, State"
+                />
+              </div>
+
+              <div class="field full">
+                <label>Professional Title</label>
+                <input
+                  type="text"
+                  name="professional_title"
+                  value="{{ resume.professional_title }}"
+                  placeholder="Example: Final-Year B.Tech CSE Student | Aspiring IT Professional"
+                />
+              </div>
+
+              <div class="field full">
+                <label>Professional Summary</label>
+                <textarea
+                  name="summary"
+                  placeholder="Write a short professional introduction"
+                >
+{{ resume.summary }}</textarea
+                >
+              </div>
+            </div>
+
+            <h3 class="section-title">Education</h3>
+
+            <div class="form-grid">
+              <div class="field">
+                <label>Degree</label>
+                <input type="text" name="degree" value="{{ resume.degree }}" />
+              </div>
+
+              <div class="field">
+                <label>College / University</label>
+                <input
+                  type="text"
+                  name="college"
+                  value="{{ resume.college }}"
+                />
+              </div>
+
+              <div class="field">
+                <label>Graduation Year</label>
+                <input
+                  type="text"
+                  name="graduation_year"
+                  value="{{ resume.graduation_year }}"
+                />
+              </div>
+            </div>
+
+            <h3 class="section-title">Skills and Experience</h3>
+
+            <div class="form-grid">
+              <div class="field full">
+                <label>Technical Skills</label>
+                <textarea
+                  name="skills"
+                  placeholder="Example: Python, SQL, HTML, CSS"
+                >
+{{ resume.skills }}</textarea
+                >
+              </div>
+
+              <div class="field full">
+                <label>Soft Skills</label>
+                <textarea
+                  name="soft_skills"
+                  placeholder="Example: Communication, Teamwork, Leadership, Problem-Solving"
+                >
+{{ resume.soft_skills }}</textarea
+                >
+              </div>
+
+              <div class="field full">
+                <label>Projects <span style="color: #ff7777">*</span></label>
+
+                <div id="projectsContainer">
+                  <div class="project-card">
+                    <h4>Project 1</h4>
+
+                    <label>Project Name *</label>
+                    <input
+                      type="text"
+                      class="project-name"
+                      placeholder="Enter project name"
+                    />
+
+                    <label>Project Description (Optional)</label>
+                    <textarea
+                      class="project-description"
+                      placeholder="Describe your project and your contribution"
+                    ></textarea>
+
+                    <label>Technologies Used (Optional)</label>
+                    <input
+                      type="text"
+                      class="project-technologies"
+                      placeholder="Example: Python, Flask, MySQL"
+                    />
+                  </div>
+                </div>
+
+                <button type="button" id="addProjectButton">
+                  + Add Another Project
+                </button>
+
+                <input type="hidden" name="projects" id="projectsData" />
+              </div>
+
+              <div class="field full">
+                <label>Certifications</label>
+                <textarea
+                  name="certifications"
+                  placeholder="Mention your certifications"
+                >
+{{ resume.certifications }}</textarea
+                >
+              </div>
+
+              <div class="field full">
+                <label>Achievements</label>
+                <textarea
+                  name="achievements"
+                  placeholder="Mention your awards, competitions, college achievements and activities"
+                >
+{{ resume.achievements }}</textarea
+                >
+              </div>
+            </div>
+
+            <h3 class="section-title">Professional Links</h3>
+
+            <div class="form-grid">
+              <div class="field">
+                <label>LinkedIn Profile</label>
+                <input
+                  type="url"
+                  name="linkedin"
+                  value="{{ resume.linkedin }}"
+                  placeholder="https://linkedin.com/in/..."
+                />
+              </div>
+
+              <div class="field">
+                <label>GitHub Profile</label>
+                <input
+                  type="url"
+                  name="github"
+                  value="{{ resume.github }}"
+                  placeholder="https://github.com/..."
+                />
+              </div>
+            </div>
+
+            <div class="privacy">
+              <strong>Privacy Notice:</strong>
+
+              Your resume details are securely saved to your CareerIQ account so
+              you can access, edit, and update your resume anytime. Your
+              information is private and accessible only through your account.
+            </div>
+
+            <div class="actions">
+              <button type="button" id="previewButton">Preview Resume</button>
+
+              <button type="submit">Download Resume as PDF ↓</button>
+
+              <a href="/resume-intelligence" class="cancel">Cancel</a>
+            </div>
+          </form>
+        </div>
+
+        <section class="preview-section" id="previewSection">
+          <h2 class="preview-heading">Resume Preview</h2>
+
+          <div class="resume-paper" id="resumePaper">
+            <div class="resume-header">
+              <h1 id="previewName"></h1>
+              <h3 id="previewTitle"></h3>
+              <div class="resume-contact" id="previewContact"></div>
+            </div>
+
+            <div id="previewContent"></div>
+          </div>
+
+          <div class="preview-actions">
+            <button type="button" class="edit-button" id="editButton">
+              ← Edit Details
+            </button>
+
+            <button type="button" id="downloadPreviewButton">
+              Download PDF ↓
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+
+      const form = document.querySelector("form");
+
+      const projectsContainer = document.getElementById("projectsContainer");
+      const addProjectButton = document.getElementById("addProjectButton");
+      const projectsData = document.getElementById("projectsData");
+
+      const previewButton = document.getElementById("previewButton");
+      const previewSection = document.getElementById("previewSection");
+      const previewContent = document.getElementById("previewContent");
+
+      let projectNumber = 1;
+
+      // Restore projects previously saved in the database
+      const savedProjectsText = {{ (resume.projects or '') | tojson }};
+
+      function restoreSavedProjects() {
+          if (!savedProjectsText.trim()) return;
+
+          const blocks = savedProjectsText
+              .split(/\n\s*\n/)
+              .map(block => block.trim())
+              .filter(Boolean);
+
+          const projects = [];
+
+          blocks.forEach(block => {
+              const nameMatch = block.match(/Project:\s*(.*)/);
+              const descriptionMatch = block.match(/Description:\s*([\s\S]*?)(?=\nTechnologies:|$)/);
+              const technologiesMatch = block.match(/Technologies:\s*([\s\S]*)/);
+
+              if (nameMatch) {
+                  projects.push({
+                      name: nameMatch[1].trim(),
+                      description: descriptionMatch ? descriptionMatch[1].trim() : "",
+                      technologies: technologiesMatch ? technologiesMatch[1].trim() : ""
+                  });
+              }
+          });
+
+          if (projects.length === 0) {
+              projects.push({
+                  name: savedProjectsText.trim(),
+                  description: "",
+                  technologies: ""
+              });
+          }
+
+          projectsContainer.replaceChildren();
+
+          projects.forEach((project, index) => {
+              const card = createProjectCard(index + 1);
+
+              card.querySelector(".project-name").value = project.name;
+              card.querySelector(".project-description").value = project.description;
+              card.querySelector(".project-technologies").value = project.technologies;
+
+              projectsContainer.appendChild(card);
+          });
+
+          projectNumber = projects.length;
+      }
+
+      function createProjectCard(number) {
+          const card = document.createElement("div");
+          card.className = "project-card";
+
+          const heading = document.createElement("h4");
+          heading.textContent = "Project " + number;
+
+          const nameLabel = document.createElement("label");
+          nameLabel.textContent = "Project Name *";
+
+          const nameInput = document.createElement("input");
+          nameInput.type = "text";
+          nameInput.className = "project-name";
+          nameInput.placeholder = "Enter project name";
+
+          const descriptionLabel = document.createElement("label");
+          descriptionLabel.textContent = "Project Description (Optional)";
+
+          const descriptionInput = document.createElement("textarea");
+          descriptionInput.className = "project-description";
+          descriptionInput.placeholder = "Describe your project";
+
+          const technologyLabel = document.createElement("label");
+          technologyLabel.textContent = "Technologies Used (Optional)";
+
+          const technologyInput = document.createElement("input");
+          technologyInput.type = "text";
+          technologyInput.className = "project-technologies";
+          technologyInput.placeholder = "Example: Python, Flask, MySQL";
+
+          const removeButton = document.createElement("button");
+          removeButton.type = "button";
+          removeButton.className = "remove-project";
+          removeButton.textContent = "Remove Project";
+
+          card.append(
+              heading,
+              nameLabel,
+              nameInput,
+              descriptionLabel,
+              descriptionInput,
+              technologyLabel,
+              technologyInput,
+              removeButton
+          );
+
+          return card;
+      }
+
+      addProjectButton.addEventListener("click", function () {
+          projectNumber++;
+          projectsContainer.appendChild(createProjectCard(projectNumber));
+      });
+
+      projectsContainer.addEventListener("click", function (event) {
+          if (event.target.classList.contains("remove-project")) {
+              event.target.closest(".project-card").remove();
+          }
+      });
+
+      function serializeProjects() {
+          const cards = projectsContainer.querySelectorAll(".project-card");
+          const projectDetails = [];
+
+          cards.forEach(card => {
+              const name = card.querySelector(".project-name").value.trim();
+              const description = card.querySelector(".project-description").value.trim();
+              const technologies = card.querySelector(".project-technologies").value.trim();
+
+              if (!name) return;
+
+              let details = "Project: " + name;
+
+              if (description) {
+                  details += "\nDescription: " + description;
+              }
+
+              if (technologies) {
+                  details += "\nTechnologies: " + technologies;
+              }
+
+              projectDetails.push(details);
+          });
+
+          projectsData.value = projectDetails.join("\n\n");
+          return projectDetails.length > 0;
+      }
+
+      function validateProjects() {
+          if (!serializeProjects()) {
+              alert("Please enter at least one project name.");
+              return false;
+          }
+
+          return true;
+      }
+
+      form.addEventListener("submit", function (event) {
+          if (!validateProjects()) {
+              event.preventDefault();
+          }
+      });
+
+      function getValue(name) {
+          return form.elements[name].value.trim();
+      }
+
+      function addPreviewSection(title, content) {
+          if (!content) return;
+
+          const section = document.createElement("div");
+          section.className = "resume-section";
+
+          const heading = document.createElement("h3");
+          heading.textContent = title;
+
+          const paragraph = document.createElement("p");
+          paragraph.textContent = content;
+
+          section.append(heading, paragraph);
+          previewContent.appendChild(section);
+      }
+
+      previewButton.addEventListener("click", function () {
+          if (!form.reportValidity()) return;
+          if (!validateProjects()) return;
+
+          document.getElementById("previewName").textContent = getValue("name");
+          document.getElementById("previewTitle").textContent = getValue("professional_title");
+
+          const contact = [
+              getValue("email"),
+              getValue("phone"),
+              getValue("location"),
+              getValue("linkedin"),
+              getValue("github")
+          ].filter(Boolean);
+
+          document.getElementById("previewContact").textContent = contact.join(" | ");
+
+          previewContent.replaceChildren();
+
+          addPreviewSection("Professional Summary", getValue("summary"));
+
+          const education = [
+              getValue("degree"),
+              getValue("college"),
+              getValue("graduation_year")
+                  ? "Graduation Year: " + getValue("graduation_year")
+                  : ""
+          ].filter(Boolean).join("\n");
+
+          addPreviewSection("Education", education);
+          addPreviewSection("Technical Skills", getValue("skills"));
+          addPreviewSection("Soft Skills", getValue("soft_skills"));
+          addPreviewSection("Projects", projectsData.value);
+          addPreviewSection("Certifications", getValue("certifications"));
+          addPreviewSection("Achievements", getValue("achievements"));
+
+          previewSection.style.display = "block";
+
+          previewSection.scrollIntoView({
+              behavior: "smooth",
+              block: "start"
+          });
+      });
+
+      document.getElementById("editButton").addEventListener("click", function () {
+          previewSection.style.display = "none";
+
+          document.querySelector(".form-card").scrollIntoView({
+              behavior: "smooth",
+              block: "start"
+          });
+      });
+
+      document.getElementById("downloadPreviewButton").addEventListener("click", function () {
+          form.requestSubmit();
+      });
+
+      // Load saved projects when the page opens
+      restoreSavedProjects();
+    </script>
+  </body>
+</html>

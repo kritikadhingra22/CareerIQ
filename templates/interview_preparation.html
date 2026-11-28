@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Interview Preparation | CareerIQ</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #101827, #17243a, #24344e);
+        color: white;
+      }
+
+      .main-content {
+        margin-left: 260px;
+        padding: 40px 35px;
+      }
+
+      .heading {
+        max-width: 950px;
+        margin: 0 auto 28px;
+      }
+
+      .heading h1 {
+        font-size: 30px;
+        margin-bottom: 10px;
+      }
+
+      .heading p {
+        color: #b8c4d6;
+        line-height: 1.6;
+      }
+
+      .interview-card {
+        max-width: 950px;
+        width: 100%;
+        margin: 0 auto 30px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        padding: 30px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: bold;
+      }
+
+      select,
+      textarea {
+        width: 100%;
+        padding: 14px;
+        margin-bottom: 22px;
+        border-radius: 8px;
+        border: 1px solid #52627b;
+        background: #202e43;
+        color: white;
+        font-size: 15px;
+      }
+
+      textarea {
+        min-height: 150px;
+        resize: vertical;
+      }
+
+      button,
+      .dashboard-btn {
+        display: inline-block;
+        background: #7795f8;
+        color: #101827;
+        border: none;
+        padding: 13px 22px;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 14px;
+        text-decoration: none;
+      }
+
+      button:hover,
+      .dashboard-btn:hover {
+        background: #9bb0ff;
+      }
+
+      .top-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        gap: 15px;
+      }
+
+      .dashboard-btn {
+        background: #263a5a;
+        color: white;
+        border: 1px solid #7795f8;
+      }
+
+      .mode-selection {
+        margin: 25px 0;
+      }
+
+      .mode-selection h3 {
+        margin-bottom: 15px;
+      }
+
+      .mode-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+
+      .mode-button {
+        text-align: left;
+        background: #263a5a;
+        color: white;
+        border: 1px solid #526b96;
+        padding: 20px;
+        line-height: 1.6;
+      }
+
+      .mode-button.active {
+        background: #344d7c;
+        border: 2px solid #7795f8;
+      }
+
+      .mode-button strong {
+        display: block;
+        font-size: 17px;
+        margin-bottom: 5px;
+      }
+
+      .mode-button span {
+        font-size: 13px;
+        color: #c3cee1;
+        font-weight: normal;
+      }
+
+      .question-box {
+        background: rgba(119, 149, 248, 0.12);
+        border-left: 4px solid #7795f8;
+        padding: 24px;
+        border-radius: 8px;
+        margin: 25px 0;
+        line-height: 1.7;
+      }
+
+      .question-box h3 {
+        margin-bottom: 10px;
+      }
+
+      .answer-box,
+      .points-box,
+      .explanation-box {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 22px;
+        border-radius: 10px;
+        margin: 20px 0;
+        line-height: 1.8;
+      }
+
+      .answer-box h3,
+      .points-box h3,
+      .explanation-box h3 {
+        margin-bottom: 12px;
+      }
+
+      .answer-box p,
+      .explanation-box p {
+        color: #d1dbea;
+      }
+
+      .points-box ul {
+        padding-left: 22px;
+        color: #d1dbea;
+      }
+
+      .points-box li {
+        margin-bottom: 7px;
+      }
+
+      .feedback-box {
+        background: rgba(34, 197, 94, 0.1);
+        border: 1px solid rgba(34, 197, 94, 0.3);
+        padding: 22px;
+        border-radius: 10px;
+        margin-top: 25px;
+        line-height: 1.7;
+      }
+
+      .feedback-box h3 {
+        margin-bottom: 10px;
+      }
+
+      .score {
+        font-size: 28px;
+        font-weight: bold;
+        margin: 10px 0;
+        color: #8ee5ad;
+      }
+
+      .next-button {
+        margin-top: 20px;
+        background: #263a5a;
+        color: white;
+        border: 1px solid #7795f8;
+      }
+
+      .note {
+        color: #b8c4d6;
+        font-size: 13px;
+        margin-top: 12px;
+      }
+
+      .section-label {
+        color: #9db4ff;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+      }
+
+      @media (max-width: 900px) {
+        .main-content {
+          margin-left: 0;
+          padding: 25px 18px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .mode-buttons {
+          grid-template-columns: 1fr;
+        }
+
+        .interview-card {
+          padding: 20px;
+        }
+
+        .top-actions {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    {% include "_sidebar.html" %}
+
+    <main class="main-content">
+      <div class="heading">
+        <div class="top-actions">
+          <h1>AI Interview Preparation</h1>
+
+          <a href="/dashboard" class="dashboard-btn"> ← Back to Dashboard </a>
+        </div>
+
+        <p>
+          Learn interview concepts, explore model answers and practice for your
+          dream career.
+        </p>
+      </div>
+
+      <section class="interview-card">
+        <!-- ROLE AND QUESTION TYPE -->
+
+        <form method="POST">
+          <label for="role">Select Your Career Role</label>
+
+          <select name="role" id="role">
+            {% for role in roles %}
+            <option value="{{ role }}">{{ role }}</option>
+            {% endfor %}
+          </select>
+
+          <label for="question_type">Select Question Type</label>
+
+          <select name="question_type" id="question_type">
+            <option value="Technical">Technical Interview</option>
+            <option value="HR">HR Interview</option>
+          </select>
+
+          <div class="mode-selection">
+            <h3>Choose Preparation Mode</h3>
+
+            <div class="mode-buttons">
+              <button
+                type="submit"
+                name="mode"
+                value="learn"
+                class="mode-button active"
+              >
+                <strong>📚 Learn Mode</strong>
+
+                <span>
+                  Explore questions, model answers, important points and
+                  explanations.
+                </span>
+              </button>
+
+              <button
+                type="submit"
+                name="mode"
+                value="practice"
+                class="mode-button"
+              >
+                <strong>🎯 Practice Mode</strong>
+
+                <span>
+                  Attempt questions yourself and receive feedback and scores.
+                </span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- CURRENT QUESTION -->
+
+        <div class="question-box">
+          <div class="section-label">Interview Question</div>
+
+          <h3>{{ question }}</h3>
+        </div>
+
+        <!-- LEARN MODE CONTENT -->
+
+        {% if show_model_answer %}
+
+        <div class="answer-box">
+          <div class="section-label">Sample Answer</div>
+
+          <h3>Model Answer</h3>
+
+          <p>{{ model_answer }}</p>
+        </div>
+
+        <div class="points-box">
+          <h3>Important Points to Include</h3>
+
+          <ul>
+            {% for point in key_points %}
+            <li>{{ point }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="explanation-box">
+          <h3>Concept Explanation</h3>
+
+          <p>{{ explanation }}</p>
+        </div>
+
+        {% endif %}
+
+        <!-- PRACTICE MODE ANSWER -->
+
+        {% if mode == "practice" %}
+
+        <form method="POST">
+          <input type="hidden" name="role" value="{{ selected_role }}" />
+          <input
+            type="hidden"
+            name="question_type"
+            value="{{ question_type }}"
+          />
+          <input
+            type="hidden"
+            name="question_index"
+            value="{{ question_index }}"
+          />
+          <input type="hidden" name="mode" value="practice" />
+
+          <label for="answer">Write Your Answer</label>
+
+          <textarea
+            name="answer"
+            id="answer"
+            placeholder="Write your interview answer here..."
+            required
+          >
+{{ answer }}</textarea
+          >
+
+          <button type="submit" name="submit_answer" value="1">
+            Submit Answer
+          </button>
+        </form>
+
+        {% endif %}
+
+        <!-- FEEDBACK -->
+
+        {% if feedback %}
+
+        <div class="feedback-box">
+          <h3>Answer Evaluation</h3>
+
+          <div class="score">{{ score }}/100</div>
+
+          <p>{{ feedback }}</p>
+
+          <p class="note">
+            Evaluation is based on local rule-based assessment and is intended
+            for practice.
+          </p>
+        </div>
+
+        {% endif %}
+
+        <!-- NEXT QUESTION -->
+
+        <form method="POST">
+          <input type="hidden" name="role" value="{{ selected_role }}" />
+          <input
+            type="hidden"
+            name="question_type"
+            value="{{ question_type }}"
+          />
+          <input
+            type="hidden"
+            name="question_index"
+            value="{{ question_index }}"
+          />
+          <input type="hidden" name="mode" value="{{ mode }}" />
+
+          <button
+            type="submit"
+            name="next_question"
+            value="1"
+            class="next-button"
+          >
+            Next Question →
+          </button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
