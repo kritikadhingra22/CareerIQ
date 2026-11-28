@@ -223,8 +223,6 @@ def dashboard():
     if "user_email" not in session:
         return redirect("/login")
 
-    print("DASHBOARD SESSION EMAIL:",
-          session.get("user_email"))
 
     cursor = db.cursor(dictionary=True)
 
