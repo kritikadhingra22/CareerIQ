@@ -223,6 +223,9 @@ def dashboard():
     if "user_email" not in session:
         return redirect("/login")
 
+    print("DASHBOARD SESSION EMAIL:",
+          session.get("user_email"))
+
     cursor = db.cursor(dictionary=True)
 
     try:
@@ -512,6 +515,7 @@ def career_recommendation():
     # Login check
     if "user_email" not in session:
         return redirect("/login")
+
 
     cursor = db.cursor(dictionary=True)
 
