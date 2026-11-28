@@ -488,25 +488,7 @@ def readiness():
         readiness_level = "Needs Improvement"
 
 
-    # Save completed placement readiness activity
-    activity_cursor = db.cursor()
-
-    try:
-        activity_cursor.execute("""
-            INSERT INTO student_activity_logs
-            (user_email, activity_type, skill_count)
-            VALUES (%s, %s, %s)
-        """, (
-            session["user_email"],
-            "placement_readiness",
-            0
-        ))
-
-        db.commit()
-
-    finally:
-        activity_cursor.close()
-
+    
 
     return render_template(
         "readiness.html",
