@@ -514,11 +514,9 @@ def career_recommendation():
     if "user_email" not in session:
         return redirect("/login")
 
-
     cursor = db.cursor(dictionary=True)
 
     try:
-        # Fetch only the logged-in student's information
         cursor.execute("""
             SELECT name, degree, academic_year, cgpa,
                    skills, interests, certifications,
@@ -533,279 +531,258 @@ def career_recommendation():
     finally:
         cursor.close()
 
+    # No student profile
+    if not student:
+        return render_template(
+            "career_recommendation.html",
+            student=None,
+            recommendations=[],
+            no_profile=True
+        )
+
     # ========================================================
-    # CAREER PROFILES
+    # CAREER PROFILES AND REQUIRED SKILLS
     # ========================================================
 
     career_profiles = {
 
         "Data Analyst": {
-
             "skills": [
-                "python",
-                "sql",
-                "excel",
-                "pandas",
-                "numpy",
-                "statistics",
-                "power bi",
-                "tableau",
-                "data visualization"
+                "python", "sql", "excel", "statistics",
+                "pandas", "numpy", "data visualization",
+                "power bi", "tableau"
             ],
-
             "interests": [
-                "data",
-                "analytics",
-                "analysis",
-                "numbers",
-                "statistics",
-                "business"
+                "data", "analytics", "analysis",
+                "numbers", "statistics", "business"
             ]
         },
 
         "Data Scientist": {
-
             "skills": [
-                "python",
-                "sql",
-                "pandas",
-                "numpy",
-                "statistics",
-                "machine learning",
-                "scikit-learn",
-                "data visualization"
+                "python", "statistics", "sql", "numpy",
+                "pandas", "data visualization",
+                "machine learning", "scikit-learn"
             ],
-
             "interests": [
-                "data",
-                "analytics",
-                "statistics",
-                "machine learning",
-                "research",
-                "mathematics"
+                "data", "analytics", "statistics",
+                "machine learning", "research", "mathematics"
             ]
         },
 
         "AI/ML Engineer": {
-
             "skills": [
-                "python",
-                "numpy",
-                "pandas",
-                "machine learning",
-                "deep learning",
-                "scikit-learn",
-                "tensorflow",
-                "pytorch",
-                "mathematics"
+                "python", "mathematics", "statistics",
+                "numpy", "pandas", "machine learning",
+                "scikit-learn", "deep learning",
+                "tensorflow", "pytorch"
             ],
-
             "interests": [
-                "artificial intelligence",
-                "ai",
-                "machine learning",
-                "deep learning",
-                "robotics",
-                "technology"
+                "artificial intelligence", "ai",
+                "machine learning", "deep learning",
+                "robotics", "technology"
             ]
         },
 
         "Software Developer": {
-
             "skills": [
-                "python",
-                "java",
-                "c++",
-                "c",
-                "javascript",
-                "data structures",
-                "algorithms",
-                "git",
-                "programming"
+                "programming fundamentals", "python",
+                "java", "c++", "c", "javascript",
+                "data structures", "algorithms",
+                "git", "database", "problem solving"
             ],
-
             "interests": [
-                "programming",
-                "software",
-                "technology",
-                "problem solving",
-                "applications",
-                "coding"
+                "programming", "software", "technology",
+                "problem solving", "applications", "coding"
             ]
         },
 
         "Web Developer": {
-
             "skills": [
-                "html",
-                "css",
-                "javascript",
-                "react",
-                "node.js",
-                "python",
-                "flask",
-                "php",
-                "git"
+                "html", "css", "javascript", "react",
+                "node.js", "database", "git",
+                "python", "flask", "php"
             ],
-
             "interests": [
-                "web",
-                "website",
-                "design",
-                "frontend",
-                "backend",
-                "technology"
+                "web", "website", "design",
+                "frontend", "backend", "technology"
             ]
         },
 
         "Cyber Security Analyst": {
-
             "skills": [
-                "networking",
-                "linux",
-                "python",
-                "cyber security",
-                "cybersecurity",
-                "ethical hacking",
-                "penetration testing",
-                "cryptography",
-                "firewalls",
-                "wireshark"
+                "networking", "linux", "python",
+                "cyber security fundamentals",
+                "cryptography", "wireshark",
+                "ethical hacking", "penetration testing"
             ],
-
             "interests": [
-                "cyber security",
-                "cybersecurity",
-                "security",
-                "ethical hacking",
-                "networking",
-                "privacy",
-                "technology"
+                "cyber security", "cybersecurity",
+                "security", "ethical hacking",
+                "networking", "privacy", "technology"
             ]
         },
 
         "Cloud & DevOps Engineer": {
-
             "skills": [
-                "aws",
-                "azure",
-                "google cloud",
-                "cloud computing",
-                "linux",
-                "docker",
-                "kubernetes",
-                "git",
-                "jenkins",
-                "devops",
-                "networking"
+                "linux", "networking", "git",
+                "cloud computing", "aws", "docker",
+                "jenkins", "kubernetes"
             ],
-
             "interests": [
-                "cloud",
-                "cloud computing",
-                "aws",
-                "devops",
-                "infrastructure",
-                "technology",
-                "automation"
+                "cloud", "cloud computing", "aws",
+                "devops", "infrastructure",
+                "technology", "automation"
             ]
         },
 
         "Database Administrator / Data Engineer": {
-
             "skills": [
-                "sql",
-                "mysql",
-                "postgresql",
-                "oracle",
-                "database",
-                "database management",
-                "python",
-                "pandas",
-                "etl",
-                "data engineering"
+                "sql", "mysql", "database management",
+                "python", "postgresql", "pandas",
+                "etl", "data engineering"
             ],
-
             "interests": [
-                "database",
-                "data",
-                "data engineering",
-                "sql",
-                "analytics",
-                "technology"
+                "database", "data", "data engineering",
+                "sql", "analytics", "technology"
             ]
         }
+    }
 
+    # ========================================================
+    # CAREER-SPECIFIC ORDERED LEARNING ROADMAPS
+    # ========================================================
+
+    learning_roadmaps = {
+
+        "Data Analyst": [
+            "Python",
+            "SQL",
+            "Excel",
+            "Statistics",
+            "Pandas",
+            "NumPy",
+            "Data Visualization",
+            "Power BI",
+            "Tableau"
+        ],
+
+        "Data Scientist": [
+            "Python",
+            "Statistics",
+            "SQL",
+            "NumPy",
+            "Pandas",
+            "Data Visualization",
+            "Machine Learning",
+            "Scikit-learn"
+        ],
+
+        "AI/ML Engineer": [
+            "Python",
+            "Mathematics",
+            "Statistics",
+            "NumPy",
+            "Pandas",
+            "Machine Learning",
+            "Scikit-learn",
+            "Deep Learning",
+            "TensorFlow",
+            "PyTorch"
+        ],
+
+        "Software Developer": [
+            "Programming Fundamentals",
+            "Python",
+            "Java",
+            "C",
+            "C++",
+            "JavaScript",
+            "Data Structures",
+            "Algorithms",
+            "Git",
+            "Database",
+            "Problem Solving"
+        ],
+
+        "Web Developer": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "React",
+            "Node.js",
+            "Database",
+            "Git"
+        ],
+
+        "Cyber Security Analyst": [
+            "Networking",
+            "Linux",
+            "Python",
+            "Cyber Security Fundamentals",
+            "Cryptography",
+            "Wireshark",
+            "Ethical Hacking",
+            "Penetration Testing"
+        ],
+
+        "Cloud & DevOps Engineer": [
+            "Linux",
+            "Networking",
+            "Git",
+            "Cloud Computing",
+            "AWS",
+            "Docker",
+            "Jenkins",
+            "Kubernetes"
+        ],
+
+        "Database Administrator / Data Engineer": [
+            "SQL",
+            "MySQL",
+            "Database Management",
+            "Python",
+            "PostgreSQL",
+            "Pandas",
+            "ETL",
+            "Data Engineering"
+        ]
     }
 
     recommendations = []
 
     # ========================================================
-    # NO STUDENT PROFILE
-    # ========================================================
-
-    if not student:
-
-        return render_template(
-            "career_recommendation.html",
-            student=None,
-            recommendations=[]
-        )
-
-    # ========================================================
     # PREPARE STUDENT SKILLS
     # ========================================================
 
-    student_skills = set()
-
-    if student.get("skills"):
-
-        student_skills = {
-            skill.strip().lower()
-            for skill in student["skills"].split(",")
-            if skill.strip()
-        }
-
-
-
-    # ========================================================
-    # SAVE SKILL ASSESSMENT ACTIVITY
-    # ========================================================
-
-    if student_skills:
-
-        activity_cursor = db.cursor()
-
-        try:
-            activity_cursor.execute("""
-                INSERT INTO student_activity_logs
-                (user_email, activity_type, skill_count)
-                VALUES (%s, %s, %s)
-            """, (
-                session["user_email"],
-                "career_recommendation",
-                len(student_skills)
-            ))
-
-            db.commit()
-
-        finally:
-            activity_cursor.close()
-
+    student_skills = {
+        skill.strip().lower()
+        for skill in (student.get("skills") or "").split(",")
+        if skill.strip()
+    }
 
     # ========================================================
     # PREPARE STUDENT INTERESTS
     # ========================================================
 
-    student_interests = set()
+    student_interest_text = (
+        student.get("interests") or ""
+    ).strip().lower()
 
-    if student.get("interests"):
+    student_interests = {
+        interest.strip().lower()
+        for interest in student_interest_text.split(",")
+        if interest.strip()
+    }
 
-        student_interests = {
-            interest.strip().lower()
-            for interest in student["interests"].split(",")
-            if interest.strip()
-        }
+    # No skills and no interests
+    if not student_skills and not student_interests:
+        return render_template(
+            "career_recommendation.html",
+            student=student,
+            recommendations=[],
+            no_profile=False
+        )
 
     # ========================================================
     # CALCULATE CAREER MATCH
@@ -821,61 +798,67 @@ def career_recommendation():
             student_skills.intersection(career_skills)
         )
 
-        # Matching interests
-        matching_interests = (
-            student_interests.intersection(career_interests)
-        )
-
         # Missing skills
         missing_skills = (
             career_skills - student_skills
         )
 
-        # Skill Score - 70%
-        if career_skills:
+        # Flexible interest matching
+        matching_interests = {
+            interest
+            for interest in career_interests
+            if interest in student_interest_text
+            or any(
+                interest in student_interest
+                or student_interest in interest
+                for student_interest in student_interests
+            )
+        }
 
-            skill_score = (
-                len(matching_skills)
-                / len(career_skills)
-            ) * 70
-
-        else:
-
-            skill_score = 0
-
-        # Interest Score - 30%
-        if career_interests:
-
-            interest_score = (
-                len(matching_interests)
-                / len(career_interests)
-            ) * 30
-
-        else:
-
-            interest_score = 0
-
-        # Final Match Score
-        match_score = round(
-            skill_score + interest_score
+        # Skill match percentage
+        skill_score = (
+            len(matching_skills) / len(career_skills) * 100
+            if career_skills else 0
         )
 
-        # Low Information Student
-        total_information = (
-            len(student_skills)
-            + len(student_interests)
+        # Interest match percentage
+        interest_score = (
+            len(matching_interests) / len(career_interests) * 100
+            if career_interests else 0
         )
 
-        if total_information == 0:
+        # Recommendation status
+        if student_skills and student_interests:
 
-            status = "Explore"
+            match_score = round(
+                (skill_score * 0.60) +
+                (interest_score * 0.40)
+            )
+
+            status = "Skill and Interest Match"
+
+        elif student_interests:
+
             match_score = None
+            status = "Interest-Based Suggestion"
 
         else:
 
-            status = "Match"
+            match_score = round(skill_score)
+            status = "Skill-Based Match"
 
-        # Add Recommendation
+        # ====================================================
+        # FIND NEXT SKILLS USING LEARNING ORDER
+        # ====================================================
+
+        roadmap = learning_roadmaps.get(career, [])
+
+        ordered_missing_skills = [
+            skill
+            for skill in roadmap
+            if skill.lower() not in student_skills
+        ]
+
         recommendations.append({
 
             "career": career,
@@ -884,29 +867,31 @@ def career_recommendation():
 
             "status": status,
 
-            "matching_skills": sorted(
-                matching_skills
-            ),
+            "matching_skills": sorted(matching_skills),
 
-            "missing_skills": sorted(
-                missing_skills
-            )[:5],
+            "missing_skills": sorted(missing_skills)[:5],
 
-            "matching_interests": sorted(
-                matching_interests
-            )
+            "matching_interests": sorted(matching_interests),
+
+            "skill_score": round(skill_score),
+
+            "interest_score": round(interest_score),
+
+            "priority_skills": ordered_missing_skills[:5]
 
         })
 
     # ========================================================
-    # SORT CAREERS
+    # SORT CAREER RECOMMENDATIONS
     # ========================================================
 
     recommendations.sort(
-        key=lambda x:
-            x["score"]
-            if x["score"] is not None
-            else -1,
+        key=lambda x: (
+            x["score"] if x["score"] is not None else -1,
+            x["interest_score"],
+            len(x["matching_interests"]),
+            len(x["matching_skills"])
+        ),
         reverse=True
     )
 
@@ -917,7 +902,8 @@ def career_recommendation():
     return render_template(
         "career_recommendation.html",
         student=student,
-        recommendations=recommendations
+        recommendations=recommendations,
+        no_profile=False
     )
 
 
