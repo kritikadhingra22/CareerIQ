@@ -251,15 +251,134 @@
 
 }
 
+/* CAREERIQ READINESS - MOBILE RESPONSIVE FIX */
 
 @media (max-width: 600px) {
 
-    .main {
-        margin-left: 0;
-        padding: 20px;
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
     }
 
+    .layout {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 20px 14px;
+    }
+
+    .logo {
+        margin-bottom: 22px;
+        padding-left: 8px;
+        font-size: 23px;
+    }
+
+    .sidebar a {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .main {
+        width: 100%;
+        min-width: 0;
+        margin-left: 0;
+        padding: 22px 14px 35px;
+    }
+
+    .top-heading {
+        margin-bottom: 25px;
+    }
+
+    .top-heading h1 {
+        font-size: 27px;
+        line-height: 1.3;
+    }
+
+    .top-heading p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .readiness-card {
+        width: 100%;
+        padding: 20px 15px;
+        border-radius: 17px;
+    }
+
+    .score-section {
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+        text-align: center;
+    }
+
+    .score-circle {
+        width: 145px;
+        height: 145px;
+        flex-shrink: 0;
+    }
+
+    .score-circle strong {
+        font-size: 36px;
+    }
+
+    .score-content {
+        width: 100%;
+    }
+
+    .score-content h2 {
+        font-size: 22px;
+    }
+
+    .score-content p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .section-title {
+        font-size: 20px;
+    }
+
+    .analysis-grid,
+    .breakdown-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .analysis-card,
+    .breakdown-card {
+        width: 100%;
+        min-width: 0;
+        padding: 19px 15px;
+    }
+
+    .analysis-card h3 {
+        font-size: 17px;
+    }
+
+    .analysis-card p {
+        font-size: 13px;
+    }
+
+    .breakdown-info {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .breakdown-info span {
+        font-size: 13px;
+    }
+
+    .back-btn {
+        max-width: 100%;
+        text-align: center;
+    }
 }
+
     </style>
 </head>
 

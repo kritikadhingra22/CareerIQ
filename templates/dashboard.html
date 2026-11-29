@@ -567,6 +567,140 @@
           flex-direction: column;
         }
       }
+
+      /* CAREERIQ DASHBOARD - MOBILE RESPONSIVE FIX */
+
+      @media (max-width: 600px) {
+        html,
+        body {
+          width: 100%;
+          overflow-x: hidden;
+        }
+
+        .sidebar {
+          width: 100%;
+          padding: 22px 15px;
+        }
+
+        .logo {
+          margin: 0 8px 25px;
+          font-size: 24px;
+        }
+
+        .nav-title {
+          margin-left: 8px;
+        }
+
+        .nav-link {
+          width: 100%;
+          min-width: 0;
+          padding: 12px;
+          font-size: 13px;
+        }
+
+        .logout {
+          width: 100%;
+          padding: 0 5px;
+        }
+
+        .main {
+          width: 100%;
+          min-width: 0;
+          margin-left: 0;
+          padding: 22px 14px 35px;
+        }
+
+        .topbar {
+          width: 100%;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 18px;
+          margin-bottom: 28px;
+        }
+
+        .heading {
+          font-size: 25px;
+          line-height: 1.3;
+          overflow-wrap: break-word;
+        }
+
+        .subtitle {
+          line-height: 1.6;
+        }
+
+        .profile-menu {
+          max-width: 100%;
+        }
+
+        .profile {
+          max-width: 100%;
+          padding: 8px 12px;
+        }
+
+        .profile-text {
+          min-width: 0;
+          overflow-wrap: anywhere;
+        }
+
+        .stats {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 14px;
+          margin-bottom: 32px;
+        }
+
+        .stat-card {
+          width: 100%;
+          min-width: 0;
+          padding: 20px;
+        }
+
+        .section-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+
+        .section-header h2 {
+          font-size: 19px;
+        }
+
+        .modules {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 15px;
+        }
+
+        .module-card {
+          width: 100%;
+          min-width: 0;
+          min-height: auto;
+          padding: 22px 18px;
+        }
+
+        .module-card h3,
+        .module-card p {
+          overflow-wrap: break-word;
+        }
+
+        .insight {
+          width: 100%;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 18px;
+          padding: 19px 16px;
+        }
+
+        .insight-left {
+          width: 100%;
+          align-items: flex-start;
+          gap: 12px;
+        }
+
+        .insight-btn {
+          align-self: flex-start;
+          max-width: 100%;
+          text-align: center;
+        }
+      }
     </style>
   </head>
 
